@@ -22,7 +22,7 @@ template <typename T> MutantStack<T> &MutantStack<T>::operator=(const MutantStac
 //
 template <typename T> const char *MutantStack<T>::StackIsEmptyException::what() const noexcept
 {
-	return ("can not pop, stack is empty\n");
+	return ("can not pop, stack is empty");
 }
 //
 template <typename T> typename MutantStack<T>::iterator MutantStack<T>::begin()

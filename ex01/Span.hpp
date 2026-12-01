@@ -1,6 +1,7 @@
 #pragma once
 #include <exception>
 #include <vector>
+#include <iterator>
 #include <ctime>
 
 
@@ -15,9 +16,13 @@ class Span
 		std::vector<int>	_vector;
 		std::vector<int>	_vectorSorted;
 		unsigned int		_size;
-		unsigned int		_pos;
 		bool				_sorted;
 		class	CantAddException : public std::exception
+		{
+			private:
+				const char *what() const noexcept override;
+		};
+		class	RangeTooBigException : public std::exception
 		{
 			private:
 				const char *what() const noexcept override;
@@ -36,4 +41,12 @@ class Span
 
 		unsigned int getSize() const;
 		int getNum(int pos, vectorType mode);
-	};
+		//
+		template <typename Iter> void addRange(Iter first, Iter last)
+		{
+			if(static_cast<unsigned long>(std::distance(first, last)) > this->_size - this->_vector.size())
+				throw RangeTooBigException();
+			this->_vector.insert(this->_vector.end(), first, last);
+			this->_sorted = false;
+		}
+};

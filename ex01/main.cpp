@@ -1,6 +1,7 @@
 #include "Span.hpp"
 #include <iostream>
-
+#include <list>
+#include <vector>
 int main()
 {
 	Span span(3);
@@ -56,6 +57,56 @@ int main()
 	{
 		std::cerr << e.what() << '\n';
 	}
+	std::cout << "--------------------\n";
+	try
+	{
+		std::cout << "Trying with huge amount\n";
+		Span hugeSpan(50000);
+		hugeSpan.addNumberAuto(50000, 2000);
+		std::cout << hugeSpan.getNum(49999, ORIGINAL) << "\n";
+		std::cout << hugeSpan.getNum(40000, ORIGINAL) << "\n";
+		std::cout << hugeSpan.getNum(30000, ORIGINAL) << "\n";
+		std::cout << hugeSpan.getNum(20000, ORIGINAL) << "\n";
+		std::cout << hugeSpan.getNum(10000, ORIGINAL) << "\n";
+		std::cout << hugeSpan.getNum(0, ORIGINAL) << "\n";
+		std::cout << "Shortest span: " << hugeSpan.shortestSpan() << "\n";
+		std::cout << "Longest span: " << hugeSpan.longestSpan() << "\n";
+	}
+	catch(const std::exception& e)
+	{
+		std::cerr << e.what() << '\n';
+	}
 	
 	std::cout << "--------------------\n";
+	try
+	{
+		std::cout << "testing range vector\n";
+		std::vector<int> v;
+		for (int i = 0; i < 10000; i++)
+			v.push_back(i);
+		Span rangeSpan(10000);
+		rangeSpan.addRange(v.begin(), v.end());
+		std::cout << "Shortest: " << rangeSpan.shortestSpan() << "\n";
+		std::cout << "Longest: " << rangeSpan.longestSpan() << "\n";
+		//
+		std::list<int> l = {5,  1, 9};
+		Span listSpan(3);
+		listSpan.addRange(l.begin(), l.end());
+		std::cout << "Shortest: " << listSpan.shortestSpan() << "\n";
+		std::cout << "Longest: " << listSpan.longestSpan() << "\n";
+		//
+		Span smallSpan(2);
+		smallSpan.addNumberAuto(2, 10);
+		std::cout << "Shortest: " << smallSpan.shortestSpan() << "\n";
+		std::cout << "Longest: " << smallSpan.longestSpan() << "\n";
+		//
+		Span smallSpan2(2);
+		smallSpan2.addRange(v.begin(), v.end());
+	}
+	catch(const std::exception& e)
+	{
+		std::cerr << e.what() << '\n';
+	}
+	
+	return (0);
 }

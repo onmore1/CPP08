@@ -2,7 +2,7 @@ NAME = ex00
 
 SRCS = main.cpp
 OBJS = $(SRCS:.cpp=.o)
-HEADERS = easyfind.hpp easyfind.tpp
+HEADERS = easyfind.hpp 
 
 CXX = c++
 CXXFLAGS = -Wall -Wextra -Werror -std=c++17

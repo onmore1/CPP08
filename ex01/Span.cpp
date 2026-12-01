@@ -2,20 +2,20 @@
 #include <algorithm>
 #include <iostream>
 #include <stdexcept>
-#include <algorithm>
+#include <cstdlib>
 
 
-Span::Span():_size(0), _pos(0), _sorted(false)
+Span::Span():_size(0), _sorted(false)
 {
 	std::cout << "Default Span constructor called\n";
 }
 
-Span::Span(unsigned int n):_size(n), _pos(0), _sorted(false)
+Span::Span(unsigned int n):_size(n), _sorted(false)
 {
 	std::cout << "Span constructor with size '" << n << "' was called\n";
 }
 
-Span::Span(const Span &src):_vector(src._vector), _vectorSorted(src._vectorSorted), _size(src._size), _pos(src._pos), _sorted(src._sorted)
+Span::Span(const Span &src):_vector(src._vector), _vectorSorted(src._vectorSorted), _size(src._size), _sorted(src._sorted)
 {
 	std::cout << "Span copy constructor called\n";
 }
@@ -26,7 +26,6 @@ Span &Span::operator=(const Span &src)
 	if (this != &src)
 	{
 		this->_size = src._size;
-		this->_pos = src._pos;
 		this->_sorted = src._sorted;
 		this->_vector = src._vector;
 		this->_vectorSorted = src._vectorSorted;
@@ -42,6 +41,11 @@ Span::~Span()
 const char *Span::CantAddException::what() const noexcept
 {
 	return ("Can not add a number");
+}
+
+const char *Span::RangeTooBigException::what() const noexcept
+{
+	return ("Can not add range. Range is too big");
 }
 
 void Span::addNumber(int number)
@@ -77,6 +81,7 @@ unsigned int Span::longestSpan()
 		throw std::out_of_range("Not enough numbers to calculate a span");
 	int smallest = *std::min_element(this->_vector.begin(), this->_vector.end());
 	int largest = *std::max_element(this->_vector.begin(), this->_vector.end());
+	// std::cout << "(" << smallest << ", " << largest << ") ";
 	return static_cast<unsigned int>(largest) - static_cast<unsigned int>(smallest);
 }
 
@@ -84,6 +89,8 @@ unsigned int Span::shortestSpan()
 {
 	unsigned int shortest = -1;
 	unsigned int difference;
+	// unsigned int num1 = 0;
+	// unsigned int num2 = 0;
 	if (this->_vector.size() < 2)
 		throw std::out_of_range("Not enough numbers to calculate a span");
 	if (!this->_sorted)
@@ -96,8 +103,13 @@ unsigned int Span::shortestSpan()
 	{
 			difference = static_cast<unsigned int>(this->_vectorSorted[i]) - static_cast<unsigned int>(this->_vectorSorted[i - 1]);
 		if (difference < shortest)
+		{
 			shortest = difference;
+			// num1 = this->_vectorSorted[i];
+			// num2 = this->_vectorSorted[i - 1];
+		}
 	}
+	// std::cout << "(" << num1 << ", " << num2 << ") ";
 	return shortest;
 }
 
