@@ -2,7 +2,6 @@
 #include <exception>
 #include <algorithm>
 #include <iostream>
-#include <type_traits>
 
 class NoResultFoundException : public std::exception
 {
@@ -10,16 +9,15 @@ class NoResultFoundException : public std::exception
 		const char *what() const noexcept override;
 };
 
-const char *NoResultFoundException::what() const noexcept
-{
-	return ("No result found");
-}
-
-template <typename T> void easyfind(T &container, int toFind)
+template <typename T>
+auto easyfind(T &container, int toFind)
 {
 	std::cout << "Trying to find: " << toFind << "\n";
-	if (std::find(container.begin(), container.end(), toFind) == container.end())
+	auto found = std::find(container.begin(), container.end(), toFind);
+	if (found == container.end())
 		throw NoResultFoundException();
-	else
-		std::cout << "Value: " << toFind << ", was found!\n";
+	std::cout << "Value: " << toFind << ", was found!\n";
+	return (found);
 }
+
+#include "easyfind.tpp"

@@ -3,6 +3,7 @@
 int main()
 {
 MutantStack<int> mstack;
+
 mstack.push(5);
 mstack.push(17);
 std::cout << mstack.top() << std::endl;
@@ -31,10 +32,25 @@ mstack_string.push("1 123 , 123");
 mstack_string.push("..what.. . . . . ");
 mstack_string.push("wolrd");
 mstack_string.push("lol");
-std::cout << mstack_string.size();
+std::cout << mstack_string.size() << "\n";
 std::cout << "String Mutat stack start: " << *mstack_string.begin() << "\n";
-std::cout << "String Mutat stack end: " << *mstack_string.end() << "\n";
+std::cout << "String Mutat stack end: " << *(--mstack_string.end()) << "\n";
 for (MutantStack<std::string>::iterator stringStackBegin = mstack_string.begin(); stringStackBegin < mstack_string.end(); stringStackBegin++)
 	std::cout << *stringStackBegin << "\n";
+try
+{
+	MutantStack<int> lol;
+	lol.pop();
+	lol.pop();
+	lol.pop();
+	lol.pop();
+	lol.pop();
+	lol.pop();
+}
+catch(const std::exception& e)
+{
+	std::cerr << "Error: " << e.what() << '\n';
+}
 return 0;
+
 }
